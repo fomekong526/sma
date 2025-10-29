@@ -16,7 +16,14 @@ app.get('/', (req, res) => {
 })
 
 app.use("/api/users", userRoutes)
-app.use("/api/users", userRoutes)
+app.use("/api/posts", postRoutes)
+
+// error handling middleware
+app.use((err, req, res, next) => {
+  console.error("Unhandled error:", err);
+  res.status(500).json({ error: err.message || "Internal server error" });
+});
+
 const startServer = async () => {
   try {
     await connectDB();
