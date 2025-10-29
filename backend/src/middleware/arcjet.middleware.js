@@ -28,7 +28,7 @@ export const arcjetMiddleware = async (req, res, next) => {
       }
     }
 
-    // check for spoofed bots(bots that behave as humans)
+    // check for spoofed bots
     if (decision.results.some((result) => result.reason.isBot() && result.reason.isSpoofed())) {
       return res.status(403).json({
         error: "Spoofed bot detected",

@@ -18,7 +18,7 @@ export const getComments = asyncHandler(async (req, res) => {
 export const createComment = asyncHandler(async (req, res) => {
   const { userId } = getAuth(req);
   const { postId } = req.params;
-  const { content } = req.body; //this is the comment itself
+  const { content } = req.body;
 
   if (!content || content.trim() === "") {
     return res.status(400).json({ error: "Comment content is required" });
@@ -40,7 +40,7 @@ export const createComment = asyncHandler(async (req, res) => {
     $push: { comments: comment._id },
   });
 
-  // create notification if not commenting on your own post
+  // create notification if not commenting on own post
   if (post.user.toString() !== user._id.toString()) {
     await Notification.create({
       from: user._id,
